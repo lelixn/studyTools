@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Tools | StudyTools</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Boxicons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/animations.css">
+</head>
+<body class="dark-theme">
+    <!-- Custom Cursor -->
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar glass-nav">
+        <div class="container nav-content">
+            <a href="../index.html" class="logo">
+                <i class='bx bx-brain'></i> Study<span>Tools</span>
+            </a>
+            <div class="nav-actions">
+                <a href="../tools.html" class="btn btn-outline"><i class='bx bx-grid-alt'></i> All Tools</a>
+                <button id="theme-toggle" class="icon-btn"><i class='bx bx-sun'></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Tool Page Content -->
+    <main class="tool-page-container container">
+        <header class="tool-header animate-fade-in">
+            <div class="tool-icon bg-secondary" style="margin: 0 auto 1.5rem;"><i class='bx bxs-file-pdf'></i></div>
+            <h1 class="page-title">Document Tools</h1>
+            <p class="page-subtitle">Merge, Edit, and Convert your PDFs online. (Mock Simulation)</p>
+        </header>
+
+        <section class="tool-workspace animate-fade-in stagger-item">
+            
+            <!-- Tool Selector -->
+            <div class="doc-tools-selector" style="display: flex; justify-content: center; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap;">
+                <button class="btn tool-tab active" data-tool="merge" style="background: var(--surface-glass); border: 1px solid var(--secondary); color: var(--secondary);">Merge PDF</button>
+                <button class="btn tool-tab" data-tool="compress" style="background: var(--surface-glass); border: 1px solid var(--border-color); color: var(--text-secondary);">Compress PDF</button>
+                <button class="btn tool-tab" data-tool="word" style="background: var(--surface-glass); border: 1px solid var(--border-color); color: var(--text-secondary);">PDF to Word</button>
+            </div>
+
+            <!-- Drag and Drop Area -->
+            <div id="dropZone" class="glass-panel" style="border: 2px dashed var(--secondary); text-align: center; padding: 4rem 2rem; cursor: pointer; transition: all 0.3s ease;">
+                <input type="file" id="fileInput" multiple accept=".pdf" style="display: none;">
+                <i class='bx bx-cloud-upload' style="font-size: 4rem; color: var(--secondary); margin-bottom: 1rem;"></i>
+                <h3 id="dropTitle" style="margin-bottom: 0.5rem; font-size: 1.5rem;">Select or Drop PDFs to Merge</h3>
+                <p style="color: var(--text-secondary);">Max file size 20MB</p>
+                <button class="btn btn-primary mt-3" style="margin-top: 1.5rem; background: var(--secondary); box-shadow: 0 4px 15px rgba(236,72,153,0.3);">Select Files</button>
+            </div>
+
+            <!-- Processing Simulation Area -->
+            <div id="processingArea" class="glass-panel" style="display: none; margin-top: 2rem; text-align: center;">
+                <h3 id="processTitle" style="margin-bottom: 1rem;">Uploading and Processing...</h3>
+                <div class="progress-wrap" style="max-width: 400px; margin: 0 auto;">
+                    <div class="progress-container" style="height: 10px;">
+                        <div id="docProgressBar" class="progress-bar" style="width: 0%; background: var(--secondary);"></div>
+                    </div>
+                    <p id="progressPercentage" style="margin-top: 0.5rem; color: var(--text-secondary); font-size: 0.9rem;">0%</p>
+                </div>
+            </div>
+
+            <!-- Result Area -->
+            <div id="successArea" class="glass-panel bg-success" style="display: none; margin-top: 2rem; text-align: center;">
+                <i class='bx bx-check-circle pulse' style="font-size: 4rem; margin-bottom: 1rem; color: var(--success);"></i>
+                <h3 style="margin-bottom: 0.5rem; color: var(--success);">Processing Complete!</h3>
+                <p style="margin-bottom: 1.5rem; color: var(--text-secondary);">Your mock file is ready for download.</p>
+                <button id="downloadBtn" class="btn btn-primary" style="background: var(--success); box-shadow: 0 4px 15px rgba(16,185,129,0.3);">
+                    Download File <i class='bx bx-download'></i>
+                </button>
+                <button id="resetAreaBtn" class="btn btn-outline" style="margin-left: 1rem;">
+                    Process Another
+                </button>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/downloadjs/1.4.8/download.min.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/document.js"></script>
+</body>
+</html>

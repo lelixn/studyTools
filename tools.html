@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | StudyTools</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Boxicons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+<body class="dark-theme">
+    <!-- Custom Cursor -->
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar glass-nav">
+        <div class="container nav-content">
+            <a href="index.html" class="logo">
+                <i class='bx bx-brain'></i> Study<span>Tools</span>
+            </a>
+            <div class="nav-actions">
+                <div class="search-bar">
+                    <i class='bx bx-search'></i>
+                    <input type="text" id="tool-search" placeholder="Search tools...">
+                </div>
+                <button id="theme-toggle" class="icon-btn"><i class='bx bx-sun'></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Content -->
+    <main class="dashboard-container container">
+        <header class="dashboard-header animate-fade-in">
+            <h1 class="page-title">Tools Dashboard</h1>
+            <p class="page-subtitle">Your all-in-one academic workspace.</p>
+        </header>
+
+        <section class="tools-grid">
+            <!-- Attendance Tool Card -->
+            <a href="tools/attendance.html" class="tool-card glass-panel stagger-item">
+                <div class="tool-icon bg-primary"><i class='bx bx-check-double'></i></div>
+                <div class="tool-info">
+                    <h3>75% Attendance</h3>
+                    <p>Track your attendance mathematically.</p>
+                </div>
+                <i class='bx bx-right-arrow-alt tool-arrow'></i>
+            </a>
+
+            <!-- Document Tools Card -->
+            <a href="tools/document.html" class="tool-card glass-panel stagger-item">
+                <div class="tool-icon bg-secondary"><i class='bx bxs-file-pdf'></i></div>
+                <div class="tool-info">
+                    <h3>Document Tools</h3>
+                    <p>Merge, compress, and convert PDFs instantly.</p>
+                </div>
+                <i class='bx bx-right-arrow-alt tool-arrow'></i>
+            </a>
+
+            <!-- GPA Calculator Card -->
+            <a href="tools/gpa.html" class="tool-card glass-panel stagger-item">
+                <div class="tool-icon bg-success"><i class='bx bx-bar-chart-alt-2'></i></div>
+                <div class="tool-info">
+                    <h3>GPA Calculator</h3>
+                    <p>Dynamic GPA calculation with charts.</p>
+                </div>
+                <i class='bx bx-right-arrow-alt tool-arrow'></i>
+            </a>
+
+            <!-- Pomodoro Timer Card -->
+            <a href="tools/pomodoro.html" class="tool-card glass-panel stagger-item">
+                <div class="tool-icon bg-warning"><i class='bx bx-timer'></i></div>
+                <div class="tool-info">
+                    <h3>Pomodoro Timer</h3>
+                    <p>Stay productive with focus sessions.</p>
+                </div>
+                <i class='bx bx-right-arrow-alt tool-arrow'></i>
+            </a>
+
+            <!-- Notes Organizer Card -->
+            <a href="tools/notes.html" class="tool-card glass-panel stagger-item">
+                <div class="tool-icon bg-info"><i class='bx bx-book-open'></i></div>
+                <div class="tool-info">
+                    <h3>Notes Organizer</h3>
+                    <p>Smart, searchable, and secure notes.</p>
+                </div>
+                <i class='bx bx-right-arrow-alt tool-arrow'></i>
+            </a>
+
+            <!-- Image to Text Card -->
+            <a href="tools/image-to-text.html" class="tool-card glass-panel stagger-item">
+                <div class="tool-icon bg-danger"><i class='bx bx-scan'></i></div>
+                <div class="tool-info">
+                    <h3>Image to Text</h3>
+                    <p>Extract text from any image (Mockup).</p>
+                </div>
+                <i class='bx bx-right-arrow-alt tool-arrow'></i>
+            </a>
+        </section>
+    </main>
+
+    <!-- Connect Footer -->
+    <footer style="margin-top: 5rem; padding: 3rem 0; border-top: 1px solid var(--border-color); text-align: center; background: var(--surface);">
+        <div class="container">
+            <h3 style="margin-bottom: 1.5rem; color: var(--text-primary); font-size: 1.2rem;">Connect with Developer</h3>
+            <div style="display: flex; justify-content: center; gap: 1.5rem; margin-bottom: 1.5rem;">
+                <a href="https://github.com/lelixn" target="_blank" class="icon-btn" title="GitHub Profile" style="font-size: 2rem; color: var(--text-primary); border: 1px solid var(--border-color); background: var(--bg-color);">
+                    <i class='bx bxl-github'></i>
+                </a>
+                <a href="https://codepen.io/lelixn" target="_blank" class="icon-btn" title="CodePen Profile" style="font-size: 2rem; color: var(--text-primary); border: 1px solid var(--border-color); background: var(--bg-color);">
+                    <i class='bx bxl-codepen'></i>
+                </a>
+            </div>
+            <p style="color: var(--text-secondary); font-size: 0.9rem;">Powered by StudyTools</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+    <script src="js/main.js"></script>
+    
+    <!-- Dashboard specific logic -->
+    <script>
+        document.getElementById('tool-search').addEventListener('input', function(e) {
+            const query = e.target.value.toLowerCase();
+            const cards = document.querySelectorAll('.tool-card');
+            cards.forEach(card => {
+                const title = card.querySelector('h3').textContent.toLowerCase();
+                const desc = card.querySelector('p').textContent.toLowerCase();
+                if (title.includes(query) || desc.includes(query)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
