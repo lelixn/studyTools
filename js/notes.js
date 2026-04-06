@@ -33,10 +33,23 @@ $(document).ready(function () {
     } catch {
         notes = null;
     }
+
+    // Backward-compat migration: import legacy global notes once per user.
+    if ((!Array.isArray(notes) || notes.length === 0) && localStorage.getItem('studytools_notes')) {
+        try {
+            const legacy = JSON.parse(localStorage.getItem('studytools_notes'));
+            if (Array.isArray(legacy) && legacy.length) {
+                notes = legacy;
+            }
+        } catch {
+            /* ignore legacy parse errors */
+        }
+    }
+
     if (!Array.isArray(notes) || notes.length === 0) {
         notes = defaultNotes();
-        localStorage.setItem(storageKey(), JSON.stringify(notes));
     }
+    localStorage.setItem(storageKey(), JSON.stringify(notes));
 
     let currentNoteId = notes[0]?.id || null;
     let searchQuery = '';
@@ -87,6 +100,11 @@ $(document).ready(function () {
                 renderNotesList();
             });
         });
+
+        // Re-bind hover effects for custom cursor
+        if (typeof window.bindHoverEffects === 'function') {
+            window.bindHoverEffects();
+        }
     }
 
     function renderActiveNote() {

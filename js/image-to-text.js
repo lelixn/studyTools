@@ -60,6 +60,11 @@ document.addEventListener('DOMContentLoaded', () => {
            
            // Clear previous result
            resultTextarea.value = '';
+
+           // Re-bind hover effects
+           if (typeof window.bindHoverEffects === 'function') {
+               window.bindHoverEffects();
+           }
        };
        reader.readAsDataURL(file);
    }

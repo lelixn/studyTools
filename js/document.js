@@ -115,6 +115,11 @@ $(document).ready(function () {
                 }
             });
         });
+
+        // Re-bind hover effects for custom cursor
+        if (typeof window.bindHoverEffects === 'function') {
+            window.bindHoverEffects();
+        }
     }
 
     function stageMessages() {

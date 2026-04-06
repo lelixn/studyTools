@@ -47,10 +47,10 @@
     {
         "id": "ocr",
         "title": "Image to Text",
-        "desc": "Extract text from any image using smart OCR simulation.",
+        "desc": "Extract text from any image using smart OCR technology.",
         "icon": "bx-scan",
         "category": "utility",
-        "url": "tools/image-to-text.html",
+        "url": "image-to-text.html",
         "color": "bg-danger"
     }
 ]

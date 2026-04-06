@@ -12,7 +12,7 @@ $(document).ready(function() {
         {"id": "gpa", "title": "GPA Calculator", "desc": "Dynamic GPA with per-user history.", "icon": "bx-bar-chart-alt-2", "category": "calculator", "url": "gpa.html", "color": "bg-success"},
         {"id": "pomodoro", "title": "Pomodoro Timer", "desc": "25 / 5 focus sessions with optional chime.", "icon": "bx-timer", "category": "productivity", "url": "pomodoro.html", "color": "bg-warning"},
         {"id": "notes", "title": "Notes Organizer", "desc": "Searchable notes stored per account.", "icon": "bx-book-open", "category": "productivity", "url": "notes.html", "color": "bg-info"},
-        {"id": "ocr", "title": "Image to Text", "desc": "Extract text from any image (mockup).", "icon": "bx-scan", "category": "utility", "url": "tools/image-to-text.html", "color": "bg-danger"}
+        {"id": "ocr", "title": "Image to Text", "desc": "Extract text from any image using smart OCR technology.", "icon": "bx-scan", "category": "utility", "url": "image-to-text.html", "color": "bg-danger"}
     ];
 
     function loadTools() {
@@ -65,6 +65,11 @@ $(document).ready(function() {
                 ease: 'power2.out',
                 delay: 0.2
             });
+        }
+
+        // Re-bind hover effects for custom cursor
+        if (typeof window.bindHoverEffects === 'function') {
+            window.bindHoverEffects();
         }
     }
 

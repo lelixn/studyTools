@@ -27,7 +27,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function loadSaved() {
         try {
-            const raw = localStorage.getItem(storageKey());
+            let raw = localStorage.getItem(storageKey());
+            // Backward-compat migration from legacy single-user key.
+            if (!raw) {
+                const legacy = localStorage.getItem('studytools_attendance_last');
+                if (legacy) {
+                    raw = legacy;
+                    localStorage.setItem(storageKey(), legacy);
+                }
+            }
             if (!raw) return;
             const data = JSON.parse(raw);
             if (data.total != null) totalInput.value = data.total;

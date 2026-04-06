@@ -81,8 +81,14 @@ document.addEventListener('DOMContentLoaded', () => {
            });
        };
 
-       const interactables = document.querySelectorAll('a, button, input, textarea, select, .glass-panel, .auth-tab, .mockup-card-item, .filter-btn, .note-item, .doc-drop-zone, .mode-btn');
+       const interactables = document.querySelectorAll('a, button, input, textarea, select, .glass-panel, .auth-tab, .mockup-card-item, .filter-btn, .note-item, .doc-drop-zone, .mode-btn, .ocr-drop-zone, .user-pfp, label[for]');
        addHoverEffects(interactables);
+       
+       // Expose for dynamic content
+       window.bindHoverEffects = () => {
+           const newInteractables = document.querySelectorAll('a, button, input, textarea, select, .glass-panel, .auth-tab, .mockup-card-item, .filter-btn, .note-item, .doc-drop-zone, .mode-btn, .ocr-drop-zone, .user-pfp, label[for], .tool-card');
+           addHoverEffects(newInteractables);
+       };
    }
 
    // 3. Theme Toggle & Persistence
@@ -168,12 +174,16 @@ document.addEventListener('DOMContentLoaded', () => {
            // Simple hover binding
            userDisplay.querySelectorAll('button, .user-pfp').forEach(el => {
                el.addEventListener('mouseenter', () => {
-                   gsap.to(cursor, { scale: 3, duration: 0.3 });
-                   gsap.to(cursorFollower, { scale: 0.5, opacity: 0.5, duration: 0.3 });
+                   if (typeof gsap !== 'undefined' && cursor && cursorFollower) {
+                       gsap.to(cursor, { scale: 3, duration: 0.3 });
+                       gsap.to(cursorFollower, { scale: 0.5, opacity: 0.5, duration: 0.3 });
+                   }
                });
                el.addEventListener('mouseleave', () => {
-                   gsap.to(cursor, { scale: 1, duration: 0.3 });
-                   gsap.to(cursorFollower, { scale: 1, opacity: 1, duration: 0.3 });
+                   if (typeof gsap !== 'undefined' && cursor && cursorFollower) {
+                       gsap.to(cursor, { scale: 1, duration: 0.3 });
+                       gsap.to(cursorFollower, { scale: 1, opacity: 1, duration: 0.3 });
+                   }
                });
            });
 
@@ -200,24 +210,27 @@ document.addEventListener('DOMContentLoaded', () => {
    }
 
    // 5. GSAP Stagger Animations
-   if(typeof gsap !== 'undefined') {
-       if (typeof ScrollTrigger !== 'undefined') {
-           gsap.registerPlugin(ScrollTrigger);
-           // Stagger elements in grid
-           gsap.to('.stagger-item', {
-               y: 0,
-               opacity: 1,
-               duration: 0.6,
-               stagger: 0.1,
-               ease: 'power3.out',
-               scrollTrigger: {
-                   trigger: '.tools-grid',
-                   start: 'top 80%',
-               }
-           });
-       } else {
-           // Fallback if ScrollTrigger is missing: show them immediately
-           gsap.set('.stagger-item', { opacity: 1, y: 0 });
+   if (typeof gsap !== 'undefined') {
+       const staggerItems = document.querySelectorAll('.stagger-item');
+       if (staggerItems.length > 0) {
+           const toolsGrid = document.querySelector('.tools-grid');
+           if (toolsGrid && typeof ScrollTrigger !== 'undefined') {
+               gsap.registerPlugin(ScrollTrigger);
+               gsap.to(staggerItems, {
+                   y: 0,
+                   opacity: 1,
+                   duration: 0.6,
+                   stagger: 0.1,
+                   ease: 'power3.out',
+                   scrollTrigger: {
+                       trigger: toolsGrid,
+                       start: 'top 85%',
+                   }
+               });
+           } else {
+               // Non-dashboard pages should reveal immediately.
+               gsap.to(staggerItems, { opacity: 1, y: 0, duration: 0.35, stagger: 0.08 });
+           }
        }
    }
 });
