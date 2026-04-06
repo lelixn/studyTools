@@ -1,131 +1,123 @@
-document.addEventListener('DOMContentLoaded', () => {
-   let timer;
-   let isRunning = false;
-   let mode = 'focus'; // 'focus' or 'break'
-   let duration = 25 * 60; // 25 minutes in seconds
-   let timeLeft = duration;
+/**
+ * Pomodoro — 25 / 5 focus and short break. Start, pause, reset; optional sound (checkbox + localStorage).
+ */
+$(document).ready(function () {
+    const SOUND_KEY = 'studytools_pomodoro_sound';
 
-   const timeDisplay = document.getElementById('timeDisplay');
-   const modeDisplay = document.getElementById('modeDisplay');
-   const startBtn = document.getElementById('startBtn');
-   const pauseBtn = document.getElementById('pauseBtn');
-   const resetBtn = document.getElementById('resetBtn');
-   const focusTab = document.getElementById('focusTab');
-   const breakTab = document.getElementById('breakTab');
-   const timerProgress = document.getElementById('timerProgress');
-   const toolIcon = document.querySelector('.tool-icon');
+    const modes = {
+        work: 25 * 60,
+        shortBreak: 5 * 60
+    };
 
-   const circumference = 2 * Math.PI * 140; // r=140
-   timerProgress.style.strokeDasharray = circumference;
+    let timeLeft = modes.work;
+    let timerId = null;
+    let currentMode = 'work';
 
-   function updateDisplay() {
-       let minutes = Math.floor(timeLeft / 60);
-       let seconds = timeLeft % 60;
-       timeDisplay.textContent = `${minutes < 10 ? '0' : ''}${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+    const $minutes = $('#minutes');
+    const $seconds = $('#seconds');
+    const $toggleBtn = $('#timer-toggle');
+    const $resetBtn = $('#timer-reset');
+    const $modeBtns = $('.mode-btn');
+    const $circle = $('.timer-progress');
+    const $soundToggle = $('#pomodoro-sound');
 
-       // Update Circular Progress
-       let progress = (duration - timeLeft) / duration;
-       let offset = circumference - (progress * circumference);
-       timerProgress.style.strokeDashoffset = offset;
-   }
+    const radius = 45;
+    const circumference = 2 * Math.PI * radius;
+    $circle.css({
+        'stroke-dasharray': circumference,
+        'stroke-dashoffset': 0
+    });
 
-   function switchMode(newMode) {
-       mode = newMode;
-       isRunning = false;
-       clearInterval(timer);
-       
-       startBtn.style.display = 'inline-flex';
-       pauseBtn.style.display = 'none';
-       
-       if (mode === 'focus') {
-           duration = 25 * 60;
-           modeDisplay.textContent = 'Focus Mode';
-           modeDisplay.style.color = 'var(--warning)';
-           timerProgress.style.stroke = 'var(--warning)';
-           toolIcon.className = 'tool-icon bg-warning';
-           
-           focusTab.style.background = 'rgba(245, 158, 11, 0.2)';
-           focusTab.style.color = 'var(--warning)';
-           focusTab.style.borderColor = 'var(--warning)';
-           
-           breakTab.style.background = 'transparent';
-           breakTab.style.color = 'var(--text-secondary)';
-           breakTab.style.borderColor = 'var(--border-color)';
-       } else {
-           duration = 5 * 60;
-           modeDisplay.textContent = 'Break Mode';
-           modeDisplay.style.color = 'var(--success)';
-           timerProgress.style.stroke = 'var(--success)';
-           toolIcon.className = 'tool-icon bg-success';
-           
-           breakTab.style.background = 'rgba(16, 185, 129, 0.2)';
-           breakTab.style.color = 'var(--success)';
-           breakTab.style.borderColor = 'var(--success)';
-           
-           focusTab.style.background = 'transparent';
-           focusTab.style.color = 'var(--text-secondary)';
-           focusTab.style.borderColor = 'var(--border-color)';
-       }
-       
-       timeLeft = duration;
-       updateDisplay();
-   }
+    if ($soundToggle.length) {
+        const saved = localStorage.getItem(SOUND_KEY);
+        if (saved === '0') $soundToggle.prop('checked', false);
+        $soundToggle.on('change', function () {
+            localStorage.setItem(SOUND_KEY, $(this).is(':checked') ? '1' : '0');
+        });
+    }
 
-   function tick() {
-       if (timeLeft > 0) {
-           timeLeft--;
-           updateDisplay();
-       } else {
-           clearInterval(timer);
-           isRunning = false;
-           startBtn.style.display = 'inline-flex';
-           pauseBtn.style.display = 'none';
-           window.showToast(`${mode === 'focus' ? 'Focus time completed! Take a break.' : 'Break ends. Back to focus!'}`, 'info');
-           
-           // Auto switch
-           if(mode === 'focus') {
-               switchMode('break');
-           } else {
-               switchMode('focus');
-           }
-       }
-   }
+    function soundEnabled() {
+        return $soundToggle.length ? $soundToggle.is(':checked') : true;
+    }
 
-   startBtn.addEventListener('click', () => {
-       if (!isRunning) {
-           isRunning = true;
-           timer = setInterval(tick, 1000);
-           startBtn.style.display = 'none';
-           pauseBtn.style.display = 'inline-flex';
-       }
-   });
+    function updateDisplay() {
+        const mins = Math.floor(timeLeft / 60);
+        const secs = timeLeft % 60;
+        $minutes.text(mins.toString().padStart(2, '0'));
+        $seconds.text(secs.toString().padStart(2, '0'));
 
-   pauseBtn.addEventListener('click', () => {
-       if (isRunning) {
-           isRunning = false;
-           clearInterval(timer);
-           startBtn.style.display = 'inline-flex';
-           pauseBtn.style.display = 'none';
-       }
-   });
+        const total = modes[currentMode] || modes.work;
+        const progress = total > 0 ? timeLeft / total : 0;
+        const offset = circumference * (1 - progress);
+        $circle.css('stroke-dashoffset', offset);
+    }
 
-   resetBtn.addEventListener('click', () => {
-       isRunning = false;
-       clearInterval(timer);
-       timeLeft = duration;
-       updateDisplay();
-       startBtn.style.display = 'inline-flex';
-       pauseBtn.style.display = 'none';
-   });
+    function playChime() {
+        if (!soundEnabled()) return;
+        const sound = new Audio('https://assets.mixkit.co/sfx/preview/mixkit-alarm-digital-clock-beep-989.mp3');
+        sound.play().catch(() => {});
+    }
 
-   focusTab.addEventListener('click', () => {
-       if(mode !== 'focus') switchMode('focus');
-   });
+    function completeSession() {
+        if (typeof showToast === 'function') {
+            const msg =
+                currentMode === 'work'
+                    ? 'Focus session complete — time for a 5-minute break.'
+                    : 'Break over — ready for another focus round?';
+            showToast(msg, 'success');
+        }
+        playChime();
+    }
 
-   breakTab.addEventListener('click', () => {
-       if(mode !== 'break') switchMode('break');
-   });
+    function toggleTimer() {
+        if (timerId) {
+            clearInterval(timerId);
+            timerId = null;
+            $toggleBtn.html('Resume <i class="bx bx-play"></i>');
+        } else {
+            timerId = setInterval(() => {
+                if (timeLeft > 0) {
+                    timeLeft -= 1;
+                    updateDisplay();
+                } else {
+                    clearInterval(timerId);
+                    timerId = null;
+                    $toggleBtn.html('Start <i class="bx bx-play"></i>');
+                    completeSession();
+                }
+            }, 1000);
+            $toggleBtn.html('Pause <i class="bx bx-pause"></i>');
+        }
+    }
 
-   // Initialize Display
-   updateDisplay();
+    function switchMode(mode) {
+        if (!modes[mode]) return;
+        currentMode = mode;
+        timeLeft = modes[mode];
+        $modeBtns.removeClass('active');
+        $(`.mode-btn[data-mode="${mode}"]`).addClass('active');
+        if (timerId) {
+            clearInterval(timerId);
+            timerId = null;
+        }
+        $toggleBtn.html('Start <i class="bx bx-play"></i>');
+        updateDisplay();
+    }
+
+    $toggleBtn.on('click', toggleTimer);
+    $resetBtn.on('click', () => {
+        if (timerId) {
+            clearInterval(timerId);
+            timerId = null;
+        }
+        timeLeft = modes[currentMode];
+        $toggleBtn.html('Start <i class="bx bx-play"></i>');
+        updateDisplay();
+    });
+
+    $modeBtns.on('click', function () {
+        switchMode($(this).data('mode'));
+    });
+
+    updateDisplay();
 });

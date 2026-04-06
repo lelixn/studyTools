@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>75% Attendance Calculator | StudyTools</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+<body class="dark-theme page-shell">
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <nav class="navbar glass-nav">
+        <div class="container nav-content">
+            <a href="home.html" class="logo">
+                <i class='bx bx-brain'></i> Study<span>Tools</span>
+            </a>
+            <div class="nav-actions">
+                <a href="dashboard.html" class="btn btn-outline"><i class='bx bx-grid-alt'></i> Dashboard</a>
+                <button id="theme-toggle" class="icon-btn"><i class='bx bx-sun'></i></button>
+                <div id="user-display"></div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="tool-page-container container page-content-fade">
+        <header class="tool-header animate-fade-in">
+            <div class="tool-icon bg-primary" style="margin: 0 auto 1.5rem;"><i class='bx bx-check-double'></i></div>
+            <h1 class="page-title">75% Attendance Calculator</h1>
+            <p class="page-subtitle">Find out how many classes you can skip or need to attend. Last result is saved for your account.</p>
+        </header>
+
+        <section class="tool-workspace glass-panel animate-fade-in stagger-item">
+            <div class="attendance-form" style="display: grid; gap: 1.5rem;">
+                <div class="input-group">
+                    <label class="mb-1" style="display:block; font-weight: 500;">Total Classes Conducted</label>
+                    <input type="number" id="totalClasses" placeholder="e.g. 40" min="1">
+                </div>
+                <div class="input-group">
+                    <label class="mb-1" style="display:block; font-weight: 500;">Classes Attended</label>
+                    <input type="number" id="attendedClasses" placeholder="e.g. 30" min="0">
+                </div>
+                <div class="input-group">
+                    <label class="mb-1" style="display:block; font-weight: 500;">Target Percentage (%)</label>
+                    <input type="number" id="targetPercentage" value="75" placeholder="Default: 75">
+                </div>
+                <button id="calculateBtn" class="btn btn-primary btn-lg" style="width: 100%; margin-top: 1rem;">
+                    Calculate Now <i class='bx bx-calculator'></i>
+                </button>
+            </div>
+
+            <div id="resultContainer" style="display: none; margin-top: 2rem; border-top: 1px solid var(--border-color); padding-top: 2rem; text-align: center;">
+                <h2 id="currentPercentage" style="font-size: 3rem; margin-bottom: 0.5rem;" class="text-gradient">0%</h2>
+                <p id="attendanceMsg" style="font-size: 1.1rem; margin-bottom: 2rem;"></p>
+                
+                <div class="progress-wrap" style="margin-bottom: 1rem; text-align: left;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-size: 0.9rem;">
+                        <span>0%</span>
+                        <span id="targetLabel" style="color: var(--warning); font-weight: bold;">75% Target</span>
+                        <span>100%</span>
+                    </div>
+                    <div class="progress-container" style="height: 12px;">
+                        <div id="progressBar" class="progress-bar" style="width: 0%; background: var(--gradient-1);"></div>
+                        <div id="targetMarker" style="position: absolute; width: 4px; height: 100%; background: var(--text-primary); top: 0; left: 75%; z-index: 10; border-radius: 2px;"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/attendance.js"></script>
+</body>
+</html>

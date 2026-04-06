@@ -2,84 +2,11 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pomodoro Timer | StudyTools</title>
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Boxicons -->
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="../css/animations.css">
+    <meta http-equiv="refresh" content="0; url=../pomodoro.html">
+    <title>Redirecting…</title>
+    <script>window.location.replace('../pomodoro.html');</script>
 </head>
-<body class="dark-theme">
-    <!-- Custom Cursor -->
-    <div class="cursor"></div>
-    <div class="cursor-follower"></div>
-
-    <!-- Navigation -->
-    <nav class="navbar glass-nav">
-        <div class="container nav-content">
-            <a href="../index.html" class="logo">
-                <i class='bx bx-brain'></i> Study<span>Tools</span>
-            </a>
-            <div class="nav-actions">
-                <a href="../tools.html" class="btn btn-outline"><i class='bx bx-grid-alt'></i> All Tools</a>
-                <button id="theme-toggle" class="icon-btn"><i class='bx bx-sun'></i></button>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Tool Page Content -->
-    <main class="tool-page-container container">
-        <header class="tool-header animate-fade-in">
-            <div class="tool-icon bg-warning" style="margin: 0 auto 1.5rem;"><i class='bx bx-timer'></i></div>
-            <h1 class="page-title">Pomodoro Timer</h1>
-            <p class="page-subtitle">Focus. Rest. Repeat.</p>
-        </header>
-
-        <section class="tool-workspace animate-fade-in stagger-item" style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 400px; max-width: 500px; margin: 0 auto;">
-            
-            <div class="timer-display glass-panel" style="border-radius: 50%; width: 300px; height: 300px; display: flex; align-items: center; justify-content: center; position: relative; padding: 0;">
-                
-                <!-- Circular Progress SVG -->
-                <svg width="300" height="300" style="position: absolute; top:0; left:0; pointer-events:none;">
-                    <circle cx="150" cy="150" r="140" fill="none" class="bg-circle" stroke="var(--border-color)" stroke-width="8"></circle>
-                    <circle cx="150" cy="150" r="140" fill="none" class="circle-progress" id="timerProgress" stroke="var(--warning)" stroke-width="8" stroke-dasharray="879" stroke-dashoffset="0" stroke-linecap="round"></circle>
-                </svg>
-
-                <div class="timer-text" style="z-index: 2; text-align: center;">
-                    <h2 id="timeDisplay" style="font-size: 4.5rem; letter-spacing: -2px; line-height: 1;">25:00</h2>
-                    <span id="modeDisplay" style="font-size: 1rem; color: var(--warning); text-transform: uppercase; font-weight: bold; letter-spacing: 2px; margin-top: 5px; display: block;">Focus Mode</span>
-                </div>
-            </div>
-
-            <div class="timer-controls" style="display: flex; gap: 1rem; margin-top: 3rem;">
-                <button id="startBtn" class="btn btn-primary btn-lg" style="width: 140px;">
-                    <i class='bx bx-play'></i> Start
-                </button>
-                <button id="pauseBtn" class="btn btn-outline btn-lg" style="width: 140px; display: none;">
-                    <i class='bx bx-pause'></i> Pause
-                </button>
-                <button id="resetBtn" class="btn btn-outline btn-lg" style="width: 140px;">
-                    <i class='bx bx-reset'></i> Reset
-                </button>
-            </div>
-
-            <div class="timer-tabs" style="display: flex; gap: 1rem; margin-top: 2rem;">
-                <button id="focusTab" class="btn active" style="background: rgba(245, 158, 11, 0.2); color: var(--warning); border: 1px solid var(--warning);">Focus (25m)</button>
-                <button id="breakTab" class="btn" style="background: transparent; color: var(--text-secondary); border: 1px solid var(--border-color);">Break (5m)</button>
-            </div>
-            
-        </section>
-    </main>
-
-    <!-- Scripts -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
-    <script src="../js/main.js"></script>
-    <script src="../js/pomodoro.js"></script>
+<body>
+    <p style="font-family: system-ui; padding: 2rem;">This tool lives at <a href="../pomodoro.html">pomodoro.html</a>.</p>
 </body>
 </html>

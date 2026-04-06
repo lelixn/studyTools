@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Tools | StudyTools</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+<body class="dark-theme page-shell">
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <nav class="navbar glass-nav">
+        <div class="container nav-content">
+            <a href="home.html" class="logo">
+                <i class='bx bx-brain'></i> Study<span>Tools</span>
+            </a>
+            <div class="nav-actions">
+                <a href="dashboard.html" class="btn btn-outline"><i class='bx bx-grid-alt'></i> Dashboard</a>
+                <button id="theme-toggle" class="icon-btn"><i class='bx bx-sun'></i></button>
+                <div id="user-display"></div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="tool-page-container container page-content-fade">
+        <header class="tool-header animate-fade-in">
+            <div class="tool-icon bg-secondary" style="margin: 0 auto 1.5rem;"><i class='bx bxs-file-pdf'></i></div>
+            <h1 class="page-title">Document Tools</h1>
+            <p class="page-subtitle">Simulation: merge, compress, or “convert” PDFs with drag-and-drop and a live progress bar.</p>
+        </header>
+
+        <section class="doc-workspace glass-panel animate-fade-in mt-4 text-center">
+            <div class="doc-modes mb-4">
+                <button type="button" class="mode-btn active" data-mode="merge">Merge PDF</button>
+                <button type="button" class="mode-btn" data-mode="compress">Compress PDF</button>
+                <button type="button" class="mode-btn" data-mode="pdf2word">PDF to Word</button>
+            </div>
+
+            <div id="drop-zone" class="doc-drop-zone">
+                <i class='bx bx-cloud-upload' style="font-size: 4rem; color: var(--secondary); margin-bottom: 1.5rem;"></i>
+                <h3 class="drop-zone-title" style="margin-bottom: 0.5rem;">Drag & Drop PDFs Here</h3>
+                <p style="color: var(--text-secondary);">Or click to browse. Processing is simulated for the demo.</p>
+                <input type="file" id="pdf-upload" style="display: none;" multiple accept=".pdf,application/pdf">
+            </div>
+
+            <div id="file-list" class="file-list" style="display: none; margin-bottom: 2rem; border-top: 1px solid var(--border-color); padding-top: 2rem; text-align: left;">
+            </div>
+
+            <button type="button" id="process-btn" class="btn btn-primary btn-lg w-100" style="display: none;">Process Files <i class='bx bx-chevron-right'></i></button>
+            
+            <div id="processing-state" style="display: none; padding: 2rem;">
+                <div class="spinner mb-3" style="margin: 0 auto;"></div>
+                <p id="process-msg">Processing your documents...</p>
+                <div class="progress-container mt-3" style="max-width: 320px; margin: 0 auto;">
+                    <div id="process-bar" class="progress-bar" style="width: 0%;"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/document.js"></script>
+</body>
+</html>

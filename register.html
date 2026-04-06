@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | StudyTools</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+<body class="dark-theme page-shell">
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <nav class="navbar">
+        <div class="container nav-content">
+            <a href="home.html" class="logo">
+                <i class='bx bx-brain'></i> Study<span>Tools</span>
+            </a>
+            <div class="nav-actions">
+                <a href="index.html" class="btn btn-outline" style="padding: 0.4rem 1rem; font-size: 0.85rem;">Sign In</a>
+                <button id="theme-toggle" class="icon-btn"><i class='bx bx-sun'></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="auth-section">
+        <div class="auth-bg-blobs">
+            <div class="blob blob-1"></div>
+            <div class="blob blob-2"></div>
+        </div>
+        
+        <div class="container">
+            <div class="auth-card glass-panel">
+                <div class="auth-image-side">
+                    <div class="auth-image-overlay"></div>
+                    <div class="auth-image-content">
+                        <i class='bx bx-user-plus'></i>
+                        <h2>Join StudyTools</h2>
+                        <p>Create a free account. Data is stored in your browser (localStorage) — perfect for demos and coursework.</p>
+                        <div class="auth-features">
+                            <span><i class='bx bx-check-circle'></i> Name, email & password</span>
+                            <span><i class='bx bx-check-circle'></i> Isolated tool data per user</span>
+                            <span><i class='bx bx-check-circle'></i> Logout clears session only</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="auth-form-side">
+                    <form id="register-form" class="auth-form active">
+                        <div class="auth-header">
+                            <h1 class="text-gradient">Create Account</h1>
+                            <p>All fields are required.</p>
+                        </div>
+                        <div class="form-group mb-3">
+                            <label for="reg-name">Full Name</label>
+                            <div class="input-with-icon">
+                                <i class='bx bx-user'></i>
+                                <input type="text" id="reg-name" name="name" autocomplete="name" placeholder="John Doe" required minlength="2">
+                            </div>
+                        </div>
+                        <div class="form-group mb-3">
+                            <label for="reg-email">Email Address</label>
+                            <div class="input-with-icon">
+                                <i class='bx bx-envelope'></i>
+                                <input type="email" id="reg-email" name="email" autocomplete="email" placeholder="name@example.com" required>
+                            </div>
+                        </div>
+                        <div class="form-group mb-4">
+                            <label for="reg-password">Password</label>
+                            <div class="input-with-icon">
+                                <i class='bx bx-lock-alt'></i>
+                                <input type="password" id="reg-password" name="password" autocomplete="new-password" placeholder="At least 6 characters" required minlength="6">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-lg w-100">Create Account <i class='bx bx-user-plus'></i></button>
+                        <p class="text-center mt-3" style="color: var(--text-secondary); font-size: 0.9rem;">
+                            Already have an account? <a href="index.html" style="color: var(--primary); font-weight: 600;">Sign in</a>
+                        </p>
+                        <p class="text-center mt-2" style="font-size: 0.85rem;">
+                            <a href="home.html" style="color: var(--text-secondary);">← Back to home</a>
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container text-center">
+            <p>&copy; 2026 StudyTools. Premium Experience.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

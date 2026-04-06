@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyTools | Premium Academic Toolkit</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+<body class="dark-theme page-shell">
+    
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+   
+    <nav class="navbar">
+        <div class="container nav-content">
+            <a href="home.html" class="logo">
+                <i class='bx bx-brain'></i> Study<span>Tools</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="home.html" class="active">Home</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="feedback.html">Feedback</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button id="theme-toggle" class="icon-btn"><i class='bx bx-sun'></i></button>
+                <div id="user-display"></div>
+            </div>
+        </div>
+    </nav>
+
+   
+    <header class="hero">
+        <div class="hero-bg-gradients">
+            <div class="gradient-blob shape-1"></div>
+            <div class="gradient-blob shape-2"></div>
+            <div class="gradient-blob shape-3"></div>
+        </div>
+        <div class="container hero-content">
+            <div class="badge">✨ The Ultimate Student Platform</div>
+            <h1 class="hero-title">Elevate Your Academic<br>Performance with <span class="text-gradient">StudyTools</span></h1>
+            <p class="hero-subtitle">Every tool you need to succeed in one premium, minimal, and fully-featured workspace. From calculating your attendance to managing your notes and Pomodoro sessions.</p>
+            <div class="hero-buttons">
+                <a href="register.html" class="btn btn-primary btn-lg">Get Started <i class='bx bx-rocket'></i></a>
+                <a href="index.html" class="btn btn-outline btn-lg">Sign In <i class='bx bx-log-in-circle'></i></a>
+            </div>
+        </div>
+        
+        
+        <div class="hero-visual container">
+            <div class="glass-dashboard-mockup">
+                <div class="mockup-header">
+                    <span></span><span></span><span></span>
+                </div>
+                <div class="mockup-body">
+                    <div class="mockup-sidebar">
+                        <div class="mockup-sidebar-item" style="width: 60%;"></div>
+                        <div class="mockup-sidebar-item" style="width: 80%;"></div>
+                        <div class="mockup-sidebar-item" style="width: 100%;"></div>
+                        <div class="mockup-sidebar-item" style="width: 50%; margin-top: 2rem;"></div>
+                        <div class="mockup-sidebar-item" style="width: 70%;"></div>
+                    </div>
+                    <div class="mockup-content">
+                        <h2 class="mockup-title">Welcome to StudyTools Dashboard</h2>
+                        <p class="mockup-text">Your academic workflow, simplified. Choose a tool below to begin.</p>
+                        
+                        <div class="mockup-cards">
+                            <div class="mockup-card-item">
+                                <div class="line" style="width: 40%; background: var(--primary);"></div>
+                                <div class="line" style="width: 100%;"></div>
+                                <div class="line" style="width: 80%;"></div>
+                            </div>
+                            <div class="mockup-card-item">
+                                <div class="line" style="width: 40%; background: var(--secondary);"></div>
+                                <div class="line" style="width: 100%;"></div>
+                                <div class="line" style="width: 90%;"></div>
+                            </div>
+                            <div class="mockup-card-item">
+                                <div class="line" style="width: 40%; background: var(--info);"></div>
+                                <div class="line" style="width: 100%;"></div>
+                                <div class="line" style="width: 70%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="features section">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2 class="section-title">Everything you need, <span class="text-gradient">nothing you don't.</span></h2>
+                <p class="section-desc">Designed with simplicity and power in mind. Focus on your work, we'll handle the rest.</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card glass-panel stagger-item">
+                    <div class="feature-icon"><i class='bx bx-calculator'></i></div>
+                    <h3>Smart Calculators</h3>
+                    <p>Track your 75% attendance goals and GPA effortlessly with real-time feedback and dynamic animations.</p>
+                </div>
+                <div class="feature-card glass-panel stagger-item">
+                    <div class="feature-icon"><i class='bx bx-timer'></i></div>
+                    <h3>Focus Timer</h3>
+                    <p>Boost productivity with our advanced Pomodoro timer. Work in intervals, take breaks, stay focused.</p>
+                </div>
+                <div class="feature-card glass-panel stagger-item">
+                    <div class="feature-icon"><i class='bx bx-file'></i></div>
+                    <h3>Document Tools</h3>
+                    <p>Easily merge, compress, and convert your PDFs with a smooth drag-and-drop interface.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <a href="home.html" class="logo">
+                    <i class='bx bx-brain'></i> Study<span>Tools</span>
+                </a>
+                <p>&copy; 2026 StudyTools. Built for students.</p>
+            </div>
+        </div>
+    </footer>
+
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+   
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,155 +1,153 @@
-document.addEventListener('DOMContentLoaded', () => {
-   const notesGrid = document.getElementById('notesGrid');
-   const emptyState = document.getElementById('emptyState');
-   const searchInput = document.getElementById('searchNotes');
-   
-   // Modal Elements
-   const noteModal = document.getElementById('noteModal');
-   const modalContent = noteModal.querySelector('.modal-content');
-   const addNoteBtn = document.getElementById('addNoteBtn');
-   const cancelNoteBtn = document.getElementById('cancelNoteBtn');
-   const saveNoteBtn = document.getElementById('saveNoteBtn');
-   const modalTitle = document.getElementById('modalTitle');
-   const noteIdInput = document.getElementById('noteId');
-   const noteTitleInput = document.getElementById('noteTitle');
-   const noteBodyInput = document.getElementById('noteBody');
+/**
+ * Notes organizer — jQuery. Storage key per user: studytools_notes_<emailSlug>. Includes search.
+ */
+$(document).ready(function () {
+    function userEmail() {
+        try {
+            const u = JSON.parse(localStorage.getItem('studytools_user'));
+            return u && u.email ? String(u.email) : 'guest';
+        } catch {
+            return 'guest';
+        }
+    }
 
-   // Initialize Notes
-   let notes = JSON.parse(localStorage.getItem('study_notes')) || [];
+    function storageKey() {
+        return `studytools_notes_${userEmail().replace(/[^a-zA-Z0-9]/g, '_')}`;
+    }
 
-   function saveNotes() {
-       localStorage.setItem('study_notes', JSON.stringify(notes));
-   }
+    function defaultNotes() {
+        return [
+            {
+                id: Date.now(),
+                title: 'Study plan',
+                content: 'Focus on calculus and physics. Take breaks with the Pomodoro timer.',
+                date: new Date().toLocaleTimeString()
+            }
+        ];
+    }
 
-   function renderNotes(filter = '') {
-       notesGrid.innerHTML = '';
-       let filteredNotes = notes.filter(n => 
-           n.title.toLowerCase().includes(filter.toLowerCase()) || 
-           n.body.toLowerCase().includes(filter.toLowerCase())
-       );
+    let notes = [];
+    try {
+        const raw = localStorage.getItem(storageKey());
+        notes = raw ? JSON.parse(raw) : null;
+    } catch {
+        notes = null;
+    }
+    if (!Array.isArray(notes) || notes.length === 0) {
+        notes = defaultNotes();
+        localStorage.setItem(storageKey(), JSON.stringify(notes));
+    }
 
-       if (notes.length === 0) {
-           emptyState.style.display = 'block';
-       } else {
-           emptyState.style.display = 'none';
-       }
+    let currentNoteId = notes[0]?.id || null;
+    let searchQuery = '';
 
-       filteredNotes.forEach((note, index) => {
-           const card = document.createElement('div');
-           card.className = 'note-card stagger-item';
-           card.innerHTML = `
-               <div class="note-actions">
-                   <button class="icon-btn edit-btn" style="color:var(--info); background:var(--surface-glass);" data-id="${note.id}"><i class='bx bx-edit-alt'></i></button>
-                   <button class="icon-btn delete-btn" style="color:var(--danger); background:var(--surface-glass);" data-id="${note.id}"><i class='bx bx-trash'></i></button>
-               </div>
-               <div class="note-header">
-                   <div>
-                       <h3 class="note-title">${note.title}</h3>
-                       <span class="note-date">${note.date}</span>
-                   </div>
-               </div>
-               <p class="note-body">${note.body.replace(/\n/g, '<br>')}</p>
-           `;
-           notesGrid.appendChild(card);
-       });
+    const $notesList = $('#notes-list');
+    const $noteTitle = $('#note-title');
+    const $noteContent = $('#note-content');
+    const $lastSaved = $('#last-saved');
+    const $newNoteBtn = $('#new-note-btn');
+    const $deleteNoteBtn = $('#delete-note-btn');
+    const $search = $('#note-search');
 
-       // Re-trigger animation
-       gsap.fromTo('.note-card', 
-           { y: 20, opacity: 0 },
-           { y: 0, opacity: 1, duration: 0.5, stagger: 0.1, ease: 'power2.out' }
-       );
-       
-       attachCardEvents();
-   }
+    function saveNotes() {
+        localStorage.setItem(storageKey(), JSON.stringify(notes));
+        $lastSaved.text(`Last saved: ${new Date().toLocaleTimeString()}`);
+    }
 
-   function attachCardEvents() {
-       document.querySelectorAll('.edit-btn').forEach(btn => {
-           btn.addEventListener('click', (e) => {
-               const id = e.currentTarget.getAttribute('data-id');
-               openModal(id);
-           });
-       });
+    function filteredNotes() {
+        const q = searchQuery.trim().toLowerCase();
+        if (!q) return notes;
+        return notes.filter((n) => {
+            const t = (n.title || '').toLowerCase();
+            const c = (n.content || '').toLowerCase();
+            return t.includes(q) || c.includes(q);
+        });
+    }
 
-       document.querySelectorAll('.delete-btn').forEach(btn => {
-           btn.addEventListener('click', (e) => {
-               const id = parseFloat(e.currentTarget.getAttribute('data-id'));
-               const card = e.currentTarget.closest('.note-card');
-               
-               gsap.to(card, {
-                   scale: 0.8,
-                   opacity: 0,
-                   duration: 0.3,
-                   onComplete: () => {
-                       notes = notes.filter(n => n.id !== id);
-                       saveNotes();
-                       renderNotes(searchInput.value);
-                       window.showToast('Note deleted.', 'info');
-                   }
-               });
-           });
-       });
-   }
+    function renderNotesList() {
+        $notesList.empty();
+        const list = filteredNotes();
+        if (list.length === 0) {
+            $notesList.append(
+                '<div style="padding: 1.5rem; color: var(--text-secondary); font-size: 0.9rem;">No notes match your search.</div>'
+            );
+            return;
+        }
+        list.forEach((note) => {
+            const $noteItem = $(`
+                <div class="note-item ${note.id === currentNoteId ? 'active' : ''}" data-id="${note.id}">
+                    <div style="font-weight: 700; margin-bottom: 0.3rem;">${$('<div/>').text(note.title || 'Untitled Note').html()}</div>
+                    <div style="font-size: 0.85rem; color: var(--text-secondary); text-overflow: ellipsis; white-space: nowrap; overflow: hidden;">${$('<div/>').text(note.content || 'No content yet…').html()}</div>
+                </div>
+            `);
+            $notesList.append($noteItem);
+            $noteItem.on('click', () => {
+                currentNoteId = note.id;
+                renderActiveNote();
+                renderNotesList();
+            });
+        });
+    }
 
-   function openModal(id = null) {
-       noteModal.style.display = 'flex';
-       gsap.to(modalContent, { scale: 1, opacity: 1, duration: 0.3, ease: 'back.out(1.5)' });
+    function renderActiveNote() {
+        const note = notes.find((n) => n.id === currentNoteId);
+        if (note) {
+            $noteTitle.val(note.title);
+            $noteContent.val(note.content);
+        } else {
+            $noteTitle.val('');
+            $noteContent.val('');
+        }
+    }
 
-       if (id) {
-           modalTitle.textContent = 'Edit Note';
-           const note = notes.find(n => n.id == id);
-           noteIdInput.value = note.id;
-           noteTitleInput.value = note.title;
-           noteBodyInput.value = note.body;
-       } else {
-           modalTitle.textContent = 'Add Note';
-           noteIdInput.value = '';
-           noteTitleInput.value = '';
-           noteBodyInput.value = '';
-       }
-       noteTitleInput.focus();
-   }
+    $newNoteBtn.on('click', () => {
+        const newNote = {
+            id: Date.now(),
+            title: 'New note',
+            content: '',
+            date: new Date().toLocaleTimeString()
+        };
+        notes.unshift(newNote);
+        currentNoteId = newNote.id;
+        saveNotes();
+        renderNotesList();
+        renderActiveNote();
+        if (typeof showToast === 'function') showToast('New note created.', 'info');
+    });
 
-   function closeModal() {
-       gsap.to(modalContent, { 
-           scale: 0.9, opacity: 0, duration: 0.2, ease: 'power2.in',
-           onComplete: () => { noteModal.style.display = 'none'; }
-       });
-   }
+    $noteTitle.on('input', function () {
+        const note = notes.find((n) => n.id === currentNoteId);
+        if (note) {
+            note.title = $(this).val();
+            saveNotes();
+            renderNotesList();
+        }
+    });
 
-   addNoteBtn.addEventListener('click', () => openModal(null));
-   cancelNoteBtn.addEventListener('click', closeModal);
+    $noteContent.on('input', function () {
+        const note = notes.find((n) => n.id === currentNoteId);
+        if (note) {
+            note.content = $(this).val();
+            saveNotes();
+            renderNotesList();
+        }
+    });
 
-   saveNoteBtn.addEventListener('click', () => {
-       const title = noteTitleInput.value.trim();
-       const body = noteBodyInput.value.trim();
-       const id = noteIdInput.value;
+    $deleteNoteBtn.on('click', () => {
+        if (!confirm('Delete this note?')) return;
+        notes = notes.filter((n) => n.id !== currentNoteId);
+        currentNoteId = notes.length > 0 ? notes[0].id : null;
+        saveNotes();
+        renderNotesList();
+        renderActiveNote();
+        if (typeof showToast === 'function') showToast('Note deleted.', 'warning');
+    });
 
-       if (!title || !body) {
-           window.showToast('Please fill in both title and details.', 'error');
-           return;
-       }
+    $search.on('input', function () {
+        searchQuery = $(this).val() || '';
+        renderNotesList();
+    });
 
-       const dateStr = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
-
-       if (id) {
-           // Edit
-           const index = notes.findIndex(n => n.id == id);
-           notes[index] = { id: parseFloat(id), title, body, date: dateStr };
-       } else {
-           // Add
-           notes.unshift({ id: Date.now(), title, body, date: dateStr });
-       }
-
-       saveNotes();
-       renderNotes(searchInput.value);
-       closeModal();
-       window.showToast('Note saved successfully!', 'success');
-   });
-
-   searchInput.addEventListener('input', (e) => {
-       renderNotes(e.target.value);
-   });
-
-   // Init
-   renderNotes();
+    renderNotesList();
+    renderActiveNote();
 });

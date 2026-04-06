@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | StudyTools</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+<body class="dark-theme page-shell">
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <nav class="navbar glass-nav">
+        <div class="container nav-content">
+            <a href="home.html" class="logo">
+                <i class='bx bx-brain'></i> Study<span>Tools</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="dashboard.html" class="active">Dashboard</a></li>
+                <li><a href="feedback.html">Feedback</a></li>
+                <li><a href="feedback-admin.html">Inbox</a></li>
+            </ul>
+            <div class="nav-actions">
+                <div class="search-bar">
+                    <i class='bx bx-search'></i>
+                    <input type="text" id="tool-search" placeholder="Search tools...">
+                </div>
+                <button id="theme-toggle" class="icon-btn"><i class='bx bx-sun'></i></button>
+                <div id="user-display"></div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="dashboard-container container page-content-fade">
+        <header class="dashboard-header animate-fade-in">
+            <p class="badge mb-2" id="dashboard-welcome" style="display: inline-block;">Welcome</p>
+            <h1 class="page-title">Your Toolkit</h1>
+            <p class="page-subtitle">Pick a tool — your progress is saved per account on this device.</p>
+            
+            <div class="filter-bar stagger-item" style="opacity:0; transform:translateY(20px);">
+                <button class="filter-btn active" data-category="all">All Tools</button>
+                <button class="filter-btn" data-category="calculator">Calculators</button>
+                <button class="filter-btn" data-category="productivity">Productivity</button>
+                <button class="filter-btn" data-category="utility">Utilities</button>
+            </div>
+        </header>
+
+        <section id="tools-grid" class="tools-grid">
+            <div class="loader-container">
+                <div class="spinner"></div>
+                <p>Loading your toolkit...</p>
+            </div>
+        </section>
+    </main>
+
+    <footer style="margin-top: 5rem; padding: 3rem 0; border-top: 1px solid var(--border-color); text-align: center; background: var(--surface);">
+        <div class="container">
+            <h3 style="margin-bottom: 1.5rem; color: var(--text-primary); font-size: 1.2rem;">Connect with Developer</h3>
+            <div style="display: flex; justify-content: center; gap: 1.5rem; margin-bottom: 1.5rem;">
+                <a href="https://github.com/lelixn" target="_blank" rel="noopener noreferrer" class="icon-btn" title="GitHub Profile" style="font-size: 2rem; color: var(--text-primary); border: 1px solid var(--border-color); background: var(--bg-color);">
+                    <i class='bx bxl-github'></i>
+                </a>
+                <a href="https://codepen.io/lelixn" target="_blank" rel="noopener noreferrer" class="icon-btn" title="CodePen Profile" style="font-size: 2rem; color: var(--text-primary); border: 1px solid var(--border-color); background: var(--bg-color);">
+                    <i class='bx bxl-codepen'></i>
+                </a>
+            </div>
+            <p style="color: var(--text-secondary); font-size: 0.9rem;">Powered by StudyTools</p>
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/tools.js"></script>
+</body>
+</html>

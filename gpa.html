@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GPA Calculator | StudyTools</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+<body class="dark-theme page-shell">
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <nav class="navbar glass-nav">
+        <div class="container nav-content">
+            <a href="home.html" class="logo">
+                <i class='bx bx-brain'></i> Study<span>Tools</span>
+            </a>
+            <div class="nav-actions">
+                <a href="dashboard.html" class="btn btn-outline"><i class='bx bx-grid-alt'></i> Dashboard</a>
+                <button id="theme-toggle" class="icon-btn"><i class='bx bx-sun'></i></button>
+                <div id="user-display"></div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="tool-page-container container page-content-fade">
+        <header class="tool-header animate-fade-in">
+            <div class="tool-icon bg-success" style="margin: 0 auto 1.5rem;"><i class='bx bx-bar-chart-alt-2'></i></div>
+            <h1 class="page-title">GPA Calculator</h1>
+            <p class="page-subtitle">Courses auto-save per user. Log snapshots to your GPA history.</p>
+        </header>
+
+        <section class="tool-workspace glass-panel animate-fade-in">
+            <div class="gpa-table-container">
+                <table class="gpa-table w-100">
+                    <thead>
+                        <tr>
+                            <th>Course Name</th>
+                            <th>Grade</th>
+                            <th>Credits</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="gpa-rows">
+                    </tbody>
+                </table>
+                <button id="add-course-btn" class="btn btn-outline w-100 mt-3"><i class='bx bx-plus'></i> Add Course</button>
+            </div>
+
+            <div class="gpa-result-card mt-4">
+                <div class="result-stats">
+                    <div class="stat-item">
+                        <span class="label">Total Points</span>
+                        <span id="total-points" class="value text-gradient">0.00</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="label">Total Credits</span>
+                        <span id="total-credits" class="value text-gradient">0</span>
+                    </div>
+                    <div class="stat-item highlight">
+                        <span class="label">Current GPA</span>
+                        <span id="current-gpa" class="value text-gradient" style="font-size: 3rem;">0.00</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gpa-history mt-4" style="border-top: 1px solid var(--border-color); padding-top: 1.5rem;">
+                <div style="display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; margin-bottom: 1rem;">
+                    <h3 style="font-size: 1.1rem; margin: 0;">GPA history</h3>
+                    <button type="button" id="save-gpa-history" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.9rem;">
+                        <i class='bx bx-save'></i> Save snapshot
+                    </button>
+                </div>
+                <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1rem;">Stores the current GPA, credits, and course list for this account on this device.</p>
+                <ul id="gpa-history-list" class="gpa-history-list" style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.75rem;"></ul>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/gpa.js"></script>
+</body>
+</html>

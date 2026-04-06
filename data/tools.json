@@ -1,0 +1,56 @@
+[
+    {
+        "id": "attendance",
+        "title": "75% Attendance",
+        "desc": "Track your attendance mathematically to hit your targets.",
+        "icon": "bx-check-double",
+        "category": "calculator",
+        "url": "attendance.html",
+        "color": "bg-primary"
+    },
+    {
+        "id": "documents",
+        "title": "Document Tools",
+        "desc": "Merge, compress, and convert PDFs (simulated).",
+        "icon": "bxs-file-pdf",
+        "category": "utility",
+        "url": "document.html",
+        "color": "bg-secondary"
+    },
+    {
+        "id": "gpa",
+        "title": "GPA Calculator",
+        "desc": "Dynamic GPA with saved courses and history.",
+        "icon": "bx-bar-chart-alt-2",
+        "category": "calculator",
+        "url": "gpa.html",
+        "color": "bg-success"
+    },
+    {
+        "id": "pomodoro",
+        "title": "Pomodoro Timer",
+        "desc": "25 / 5 sessions with optional sound.",
+        "icon": "bx-timer",
+        "category": "productivity",
+        "url": "pomodoro.html",
+        "color": "bg-warning"
+    },
+    {
+        "id": "notes",
+        "title": "Notes Organizer",
+        "desc": "Smart, searchable notes per user.",
+        "icon": "bx-book-open",
+        "category": "productivity",
+        "url": "notes.html",
+        "color": "bg-info"
+    },
+    {
+        "id": "ocr",
+        "title": "Image to Text",
+        "desc": "Extract text from any image using smart OCR simulation.",
+        "icon": "bx-scan",
+        "category": "utility",
+        "url": "tools/image-to-text.html",
+        "color": "bg-danger"
+    }
+]

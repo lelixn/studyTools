@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Image to Text (OCR Placeholder) | StudyTools</title>
+    <title>Image to Text | StudyTools</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,12 +22,13 @@
     <!-- Navigation -->
     <nav class="navbar glass-nav">
         <div class="container nav-content">
-            <a href="../index.html" class="logo">
+            <a href="../home.html" class="logo">
                 <i class='bx bx-brain'></i> Study<span>Tools</span>
             </a>
             <div class="nav-actions">
-                <a href="../tools.html" class="btn btn-outline"><i class='bx bx-grid-alt'></i> All Tools</a>
+                <a href="../dashboard.html" class="btn btn-outline"><i class='bx bx-grid-alt'></i> Dashboard</a>
                 <button id="theme-toggle" class="icon-btn"><i class='bx bx-sun'></i></button>
+                <div id="user-display"></div>
             </div>
         </div>
     </nav>
@@ -36,63 +37,42 @@
     <main class="tool-page-container container">
         <header class="tool-header animate-fade-in">
             <div class="tool-icon bg-danger" style="margin: 0 auto 1.5rem;"><i class='bx bx-scan'></i></div>
-            <h1 class="page-title">Image to Text</h1>
-            <p class="page-subtitle">Extract text from images automatically. (Mock Simulation)</p>
+            <h1 class="page-title">Image to Text (OCR)</h1>
+            <p class="page-subtitle">Extract text from images, screenshots, and scans instantly.</p>
         </header>
 
-        <section class="tool-workspace animate-fade-in stagger-item" style="max-width: 1000px;">
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
-                
-                <!-- Upload Area -->
-                <div class="glass-panel" style="display: flex; flex-direction: column; min-height: 400px;">
-                    <h3 style="margin-bottom: 1.5rem; text-align: center;">Upload Image</h3>
-                    
-                    <div id="imageDropZone" style="flex: 1; border: 2px dashed var(--danger); border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-direction: column; cursor: pointer; transition: all 0.3s ease; position: relative; overflow: hidden;">
-                        <input type="file" id="imageInput" accept="image/*" style="display: none;">
-                        
-                        <div id="uploadPrompt" style="text-align: center;">
-                            <i class='bx bx-images' style="font-size: 4rem; color: var(--danger); margin-bottom: 1rem;"></i>
-                            <h4 style="margin-bottom: 0.5rem;">Click or Drop Image</h4>
-                            <p style="color: var(--text-secondary); font-size: 0.9rem;">Supports JPG, PNG, WEBP</p>
-                        </div>
-
-                        <img id="imagePreview" src="" alt="Preview" style="display: none; width: 100%; height: 100%; object-fit: contain; position: absolute; top: 0; left: 0;">
-                    </div>
-                    
-                    <button id="extractBtn" class="btn btn-primary" style="margin-top: 1.5rem; width: 100%; background: var(--danger); box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);" disabled>
-                        Extract Text <i class='bx bx-scan'></i>
-                    </button>
+        <section class="ocr-workspace glass-panel animate-fade-in mt-4" style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; min-height: 500px;">
+            <!-- Upload Side -->
+            <div class="upload-side" style="display: flex; flex-direction: column; gap: 1.5rem;">
+                <div id="drop-zone" style="flex: 1; border: 2px dashed var(--border-color); border-radius: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--surface-glass); transition: all 0.3s ease; cursor: pointer;">
+                    <i class='bx bx-cloud-upload' style="font-size: 3.5rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                    <p style="font-weight: 600; color: var(--text-primary);">Click or Drag Image Here</p>
+                    <p style="font-size: 0.85rem; color: var(--text-secondary);">Supports: JPG, PNG, WEBP</p>
+                    <input type="file" id="ocr-upload" style="display: none;" accept="image/*">
                 </div>
-
-                <!-- Result Area -->
-                <div class="glass-panel" style="display: flex; flex-direction: column; min-height: 400px; position: relative;">
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
-                        <h3>Extracted Text</h3>
-                        <div style="display: flex; gap: 0.5rem;">
-                            <button id="copyBtn" class="icon-btn" title="Copy to clipboard"><i class='bx bx-copy'></i></button>
-                            <button id="clearBtn" class="icon-btn" title="Clear result"><i class='bx bx-eraser'></i></button>
-                        </div>
-                    </div>
-
-                    <!-- Loader -->
-                    <div id="textLoader" style="display: none; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center;">
-                        <div class="spinner" style="border-top-color: var(--danger); margin: 0 auto 1rem; width: 40px; height: 40px;"></div>
-                        <p style="color: var(--danger);">Scanning Image...</p>
-                    </div>
-
-                    <!-- Text Area -->
-                    <textarea id="resultTextarea" style="flex: 1; resize: none; background: transparent; border: 1px solid var(--border-color); color: var(--text-primary); padding: 1rem; font-family: monospace; font-size: 0.95rem;" placeholder="Extracted text will appear here..." readonly></textarea>
+                <div id="preview-container" style="display: none; height: 300px; border-radius: 20px; overflow: hidden; border: 1px solid var(--border-color); position: relative;">
+                    <img id="image-preview" src="" alt="Preview" style="width: 100%; height: 100%; object-fit: contain; background: black;">
+                    <button id="clear-image" style="position: absolute; top: 1rem; right: 1rem; background: rgba(255,0,0,0.8); color: white; border: none; padding: 0.5rem; border-radius: 50%; cursor: pointer;"><i class='bx bx-x'></i></button>
                 </div>
+                <button id="extract-btn" class="btn btn-primary btn-lg w-100" style="display: none;">Extract Text <i class='bx bx-scan'></i></button>
+            </div>
 
+            <!-- Result Side -->
+            <div class="result-side" style="display: flex; flex-direction: column; border: 1px solid var(--border-color); border-radius: 20px; background: var(--surface-glass); padding: 1.5rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                    <h3 style="font-size: 1rem; font-weight: 700;">Extracted Result</h3>
+                    <button id="copy-btn" class="icon-btn" title="Copy to Clipboard"><i class='bx bx-copy'></i></button>
+                </div>
+                <textarea id="ocr-result" placeholder="Text will appear here after extraction..." style="flex: 1; background: transparent; border: none; font-size: 1rem; line-height: 1.6; resize: none; outline: none; color: var(--text-primary); border-top: 1px solid var(--border-color); padding-top: 1rem;"></textarea>
             </div>
         </section>
     </main>
 
     <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
     <script src="../js/main.js"></script>
-    <script src="../js/image-to-text.js"></script>
+    <script src="../js/ocr.js"></script>
 </body>
 </html>
